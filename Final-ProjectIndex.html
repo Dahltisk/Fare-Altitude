@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="Fare-Altitude.">
+        <meta name="keywords" content="Fare-Altitude, Fare, Altitude, Fare Altitude">
+        <meta name="author" content="Fare-Altitude">
+        <title>Fare-Altitude</title>
+        
+        <style>
+            :root{
+                --primary:#3b82f6;
+                --primary-muted:#60a4fa;
+                --primary-dark:#2563eb;
+                --background:#f1f5f9;
+                --background-card:#ffffff;
+                --background-dark:#0a1628;
+                --foreground:#0a1628;
+                --muted:#475569;
+                --muted-foreground:#94a3b8;
+                --border:#e2e8f0;
+                --radius:12px;
+                --shadow:0 4px 24px rbga(10,24, 40, 0.12);
+            }
+
+            *{
+                margin:0;
+                padding:0;
+                box-sizing:border-box;
+            }
+
+            html{
+                scroll-behavior:smooth;
+            }
+
+            body{
+                font-family:system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', sans-serif;
+                background: var(--background);
+                color: var(--foreground);
+                line-height:1.6;
+            }
+
+            /*==Header==*/
+            header{
+                background:var(--background-dark);
+                color:white;
+                position:sticky;
+                top:0;
+                z-index:100;
+                border-bottom:1px solid rgba(255,255,255,0.08);
+            }
+
+            .header-inner{
+                max-width:900px;
+                margin:0 auto;
+                padding:0 25px;
+                height:64px;
+                display:flex;
+                align-items:center;
+                justify-content:space-between;
+                gap:24px;
+            }
+
+            .logo-text{
+                font-weight:700;
+                font-size:1.25rem;
+                color:white;
+                background:var(--primary-dark);
+            }
+
+            nav{
+                display:flex;
+                gap:8px;
+                flex-wrap:wrap;
+                justify-content:flex-end;
+            }
+
+            nav a{
+                color:rgba(255,255,255,0.75);
+                text-decoration:none;
+                font-size:0.9rem;
+                font-weight:500;
+                padding:6px 12px;
+                border-radius:6px;
+                transition:all 0.2s;
+            }
+
+            nav a:hover{
+                background:var(--primary);
+                color:white;
+            }
+
+            /*==Content==*/
+            main{
+                max-width:900px;
+                margin:0 auto;
+                padding:45px 25px 80px;
+            }
+
+            .page-title{
+                font-size:2rem;
+                font-weight:700;
+                letter-spacing:-0.5px;
+                margin-bottom:40px;
+            }
+
+            .page-subtitle{
+                color:var(--muted);
+                font-size:1.1rem;
+                margin-bottom:40px;
+            }
+
+            /*==Educational Portion==*/
+
+            .educational-block{
+                background:var(--background-card);
+                border-radius:var(--radius);
+                padding:32px;
+                margin-bottom:28px;
+            }
+
+            .educational-block h2{
+                font-size:1.35rem;
+                font-weight:700;
+                margin-bottom:16px;
+                display:flex;
+                align-items:center;
+                gap:12px;
+            }
+
+            .educational-block h2 .number{
+                width:32px;
+                height:32px;
+                background:#dbeafe;
+                color:var(--primary);
+                border-radius:8px;
+                display:grid;
+                place-items:center;
+                font-size:0.95rem;
+                font-weight:700;
+            }
+
+            .educational-block p{
+                color:var(--muted);
+                margin-bottom:14px;
+            }
+
+            .educational-block ul{
+                margin:12px 0 15px 23px;
+                color:var(--muted);
+            }
+
+            .educational-block li{
+                margin-bottom:6px;
+            }
+
+            /*==Tables Redeeming myself becauser of the test==*/
+            .table{
+                width:100%;
+                border-collapse:collapse;
+                margin:20px 0; 
+                font-size:0.95rem;
+            }
+
+            .time-table th{
+                background:var(--background-dark);
+                color:white;
+                text-align:left;
+                padding:12px 16px;
+                font-weight:600;
+            }
+
+            .time-table td{
+                padding:12px 16px;
+                border-bottom:1px solid var(--border);
+                color:var(--muted);
+            }
+
+            .time-table tr{
+                background:#f8fafc;
+            }
+
+            .time-table tr:nth-child(even){
+                background:#f8fafc
+            }
+
+            /*==Airline Comparison==*/
+            .airline-grid{
+                display:grid;
+                grid-template-columns:repeat(auto-fit,mixmax(240px 1fr));
+                gap:16px;
+                margin-top:20px;
+            }
+
+            .airline-card{
+                border:1.5px solid var(--border);
+                border-radius:10px;
+                padding:18px;
+                background:#f7fafc;
+            }
+
+            .airline-card h3{
+                font-size:1.05rem;
+                margin-bottom:12px;
+            }
+
+            .airline-card ul{
+                margin:0;
+                padding:0;
+                font-size:0.9rem;
+                color:var(--muted);
+            }
+            
+            .airline-card li{
+                position:absolute;
+                color:var(--primary);
+                font-weight:700;
+            }
+
+            /*==Conclusion==*/
+            .Conclusion{
+                background:linear-gradient(135deg, #eff6ff, #dbeafe);
+                border-left:4px solid var(--primary);
+                border-radius:0 10px 10px 0;
+                margin-top:24px;
+            }
+
+            .Conclusion h3{
+                font-size:1rem;
+                margin-bottom:6px;
+            }
+
+            .Conclusion p{
+                margin:0;
+                color:var(--muted);
+                font-size:0.95;
+            }
+
+            /*footer*/
+
+            .footer-notes{
+                text-align:center;
+                color:var(--muted-foreground);
+                font-size:0.85rem;
+                margin-top:40px;
+            }
+        </style>
+</head>
+
+
+<body>
+<header>
+    <div class="header-inner">
+        <a href="#" class="logo-text">
+        <div class="logo-text">Fare-Altitude</div>
+        </a>
+        <nav>
+            <a href="#pricing">Pricing</a>
+            <a href="#time">When to Book</a>
+            <a href="#seat">Seats</a>
+            <a href="#bags">Luggage</a>
+            <a href="#compare">Compare</a>
+    </div>
+</header>
+
+<main>
+    <h1>Why Airline Prices Differ</h1>
+    <p>A clear explenation how airlines set fares, when to buy, seat pricing and luggage rules.</p>
+
+
+<div class="educational-block" id="pricing">
+    <h2><span class="number">1</span>Dynamic Pricing and Yield Management</h2>
+    <p>Airlines use a system called <strong>Yield Management</strong>(or renevue management). This is their way to set a goal on how many seats to sell and at the highest price per customer who is willing ot pay.</p>
+    <p>Why do airlines maintain a fixed price? (These prices are meant to compensate for Crew, fuel, aircraft and even airport fees). However, low costs for passangers, meaning if theres empty seats the airline makes no money and thats a loss in revenue. Airlines are constantly making adjustments to compensate for the losses:</p>
+    <ul>
+        <li>How fast seats are selling compared to historical patterns.</li>
+        <li>How many seats are still available.</li>
+        <li>Competitor prices on the same routes.</li>
+        <li>Season, day of the week, upcomming events and holidays.</li>
+        <li>Time remaining until departure.</li>
+    </ul>
+
+    <p>Seats are sold in "fare bucket". This is considered a a sort of classification for seats that need to be filled for the flight. The chaepest fares sell out the next highest classification becomes the new lowest available fare. This is why the same seat can cost very from differnt </p>
+</div>
+
+<!--Table-->
+<div class="educational-block" id="time">
+    <h2><span class="number">2</span>When to buy the tickets affect prices.</h2>
+    <p>Airlines intentionally charge differently prices basing off of how far in advance you are to book your flight, basing off the different types of travelers their flexibility and willingness to pay.</p>
+<table class="time-table">
+    <thead>
+        <tr>
+            <th>When To book</th>
+            <th>Typical Travels</th>
+            <th>Pricing Strategies</th>
+            <th>Relative Prices</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>3-6 month ahead of departure.</td>
+            <td>Cautious Planner.</td>
+            <td>Low prices for fares to fill out base airline costs.</td>
+            <td>Lowest.</td>
+        </tr>
+        <tr>
+            <td>1-3 month ahead of departure.</td>
+            <td>Price Concious travelers.</td>
+            <td>Moderate or promotional fare prices.</td>
+            <td>Low/Medium.</td>
+        </tr>
+        <tr>
+            <td>2-4 weeks ahead of departure.</td>
+            <td>Flexible Traveler.</td>
+            <td>Standard fare.</td>
+            <td>Medium.</td>
+        </tr>
+        <tr>
+            <td>1-7 days ahead of departure.</td>
+            <td>Business traveler.</td>
+            <td>Premium fares.</td>
+            <td>Highest.</td>
+        </tr>
+        <tr>
+            <td>Same day/last minute.</td>
+            <td>Urgent travelers.</td>
+            <td>Highest prices for fare.</td>
+            <td>Highest.</td>
+        </tr>
+     </tbody>
+</table>
+</div>
+
+
+<div class="educational-block" id="seat">
+    <h2><span class="number">3</span>Seat  Pricing and fare famillies</h2>
+    <p>Most airlines sell seats in a <strong>unbundled</strong> fare. The base ticket price is usually kept low for advertising purposes. The real costs are added after the fact which may include:</p>
+    <ul>
+        <li><strong>Basic Economy</strong>-Cheapest prices, restrictive seating. (NO Room for changes unless permited by stewards)</li>
+        <li><strong>Main Cabin</strong>-Reasonable flexibility with better options seating options.</li>
+        <li><strong>First Class</strong>-The next highest tier of class with extra legroom, early boarding and free changes provided if the staff allows it.</li>
+    </ul>
+        <p>One would pay extra for prefered seats that being exit rows or closer to the aircraft exit.</p>
+</div>
+
+<div class="educational-block" id="bags">
+    <h2><span class="number">4</span>Why luggage has rules and fees.</h2>
+    <p><strong>Physical Reason</strong> Overhead bins are a limited space. And when large carry-ons start to slow boarding process it forces the airline make a last minute checkbag. Airlines suggests that carry-ons no larger than 12*14*9 inches can be claimed but any larger will have to be sent as checkbags</p>
+    <p><strong>Revenue Reasoning</strong> Checked bags fees are where the profits are made. By unbundled bags, airlines often offer low prices to people who travel light (only travels with carry-ons). While charging those who have to check bags.</p>
+</div>
+
+<div class="educational-block" id="compare">
+    <h2><span class="number">5</span>Jetblue vs. American Airlines vs. Delta baggage breakdown.</h2>
+    <p>Policies changes between airlines, so it is adviced to check in with the airlines own policies.</p>
+
+    <div class="airline-grid">
+        <div class="airline-card">
+            <h3>JetBlue</h3>
+            <ul>
+                <li>1st bag: $50-$70 prices may vary as of Nov. 2026.</li>
+                <br>
+                <li>2nd bag: $70-$85.</li>
+                <br>
+                <li>These prices may fluctuate between peak seasons and off-peak seasons.</li>
+                <br>
+                <li>The checkbag price will change and be more expensive if you checkbag at the airport.</li>
+                <br>
+                <li>Carry-ons are included in the prices when paying for the fare.</li>
+            </ul>
+        </div>
+
+        <div class="airline-card">
+            <h3>American Airlines</h3>
+            <ul>
+                <li>1st bag: $45-$50 prices may vary as of Nov. 2026.</li>
+                <br>
+                <li>2nd bag: $55-$60.</li>
+                <br>
+                <li>Basic Economy may charge for a higher fare.</li>
+                <br>
+                <li>Carry-On is included on the fare when purchasing the fare.</li>
+                <br>
+                <li>Largest company and usually flights can be found at last minute.</li>
+            </ul>
+        </div>
+        
+        <div class="airline-card">
+            <h3>Delta</h3>
+            <ul>
+                <li>1st bag: $45-$50 prices may vary as of Nov. 2026.</li>
+                <br>
+                <li>2nd bag: $50-$60.</li>
+                <br>
+                <li>Consistent Pricing when searching for fares.</li>
+                <br>
+                <li>Carry-On is included with the purchase of fare.</li>
+                <br>
+                <li>The most reliable airline when flying across the US due to its availability.</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div class="Conclusion">
+    <h3>Takeaway</h3>
+    <p>There are no "cheapest" airline. Prices depend heavily on several aspects from weight distributions and fuel consumption to dates of departures and atmnospherical conditions. But its recommended to <strong>compare</strong> total costs as a whole (this has to includticket prices, how many bags you are checking in, seat selection among other). Airlines suggest to plan months in advance to pay less for fare. </p>
+</div>
+
+<p class="footer-notes">This page is for educational puerposes. Prices and policies are subject to change. Check in with your desired airline company for a more accurate answer or check in with any airline representative for more information.</p>
+</main>
+</body>
+</html>
