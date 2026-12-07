@@ -1,0 +1,263 @@
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+html {
+scroll-behavior: smooth;
+}
+
+body {
+font-family: 'Inter', Arial, sans-serif;
+background-color: #f1f5f9;
+color: #0a1628;
+line-height: 1.6;
+}
+
+/* Header */
+header {
+background-color: #0a1628;
+color: white;
+position: sticky;
+top: 0;
+z-index: 100;
+padding: 14px 0;
+}
+
+.header-content {
+max-width: 900px;
+margin: 0 auto;
+padding: 0 20px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+
+.page-name{
+font-size:1.45rem;
+font-weight:700;
+color:white;
+text-decoration:none;
+}
+
+nav a {
+color: #cbd5e1;
+ text-decoration: none;
+margin-left: 16px;
+font-size: 0.9rem;
+}
+
+ nav a:hover {
+color: white;
+}
+
+/* Main content */
+.container {
+max-width: 900px;
+margin: 0 auto;
+padding: 40px 20px;
+}
+
+h1 {
+font-size: 1.9rem;
+margin-bottom: 10px;
+}
+
+.intro {
+color: #475569;
+margin-bottom: 35px;
+font-size: 1.05rem;
+}
+
+.section {
+background-color: white;
+padding: 28px;
+margin-bottom: 25px;
+border-radius: 10px;
+box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+scroll-margin-top: 80px;
+}
+
+.section h2 {
+font-size: 1.3rem;
+margin-bottom: 14px;
+color: #0a1628;
+}
+
+.section p {
+color: #475569;
+margin-bottom: 12px;
+}
+.section ul {
+margin: 12px 0 12px 22px;
+color: #475569;
+}
+
+.section li {
+ margin-bottom: 5px;
+}
+
+/* Table */
+table {
+width: 100%;
+border-collapse: collapse;
+margin: 18px 0;
+font-size: 0.93rem;
+}
+
+th {
+background-color: #0a1628;
+color: white;
+text-align: left;
+padding: 11px 14px;
+}
+
+td {
+padding: 11px 14px;
+border-bottom: 1px solid #e2e8f0;
+color: #475569;
+}
+
+tr:nth-child(even) {
+background-color: #f8fafc;
+}
+
+
+
+/* Airline cards */
+.airline-cards {
+display: flex;
+flex-wrap: wrap;
+gap: 15px;
+margin-top: 18px;
+}
+
+.airline-card {
+background-color: #f8fafc;
+border: 1px solid #e2e8f0;
+border-radius: 8px;
+padding: 16px;
+width: 260px;
+flex-grow: 1;
+}
+
+.airline-card h3 {
+margin-bottom: 10px;
+font-size: 1.05rem;
+}
+
+.airline-card ul {
+list-style: none;
+margin: 0;
+padding: 0;
+font-size: 0.9rem;
+color: #475569;
+}
+
+.airline-card li {
+margin-bottom: 6px;
+padding-left: 12px;
+position: relative;
+}
+
+.note-box {
+background-color: #eff6ff;
+border-left: 4px solid #3b82f6;
+padding: 14px 18px;
+margin-top: 20px;
+border-radius: 0 6px 6px 0;
+color: #475569;
+font-size: 0.95rem;
+}
+
+/* Contact form */
+.form-group {
+margin-bottom: 14px;
+}
+
+label {
+display: block;
+font-size: 0.88rem;
+font-weight: 600;
+margin-bottom: 4px;
+}
+
+input, textarea {
+width: 100%;
+max-width: 480px;
+padding: 10px 12px;
+border: 1px solid #cbd5e1;
+border-radius: 6px;
+font-family: inherit;
+font-size: 0.95rem;
+}
+
+textarea {
+height: 100px;
+resize: vertical;
+}
+
+button {
+background-color: #3b82f6;
+color: white;
+border: none;
+padding: 11px 20px;
+border-radius: 6px;
+font-weight: 600;
+cursor: pointer;
+margin-top: 5px;
+}
+
+button:hover {
+background-color: #2563eb;
+}
+
+#thankYou {
+display: none;
+margin-top: 15px;
+padding: 14px 16px;
+background-color: #ecfdf5;
+ border: 1px solid #a7f3d0;
+color: #065f46;
+border-radius: 6px;
+}
+
+/* Footer */
+.footer {
+background-color: #0a1628;
+color: #94a3b8;
+ padding: 35px 20px 25px;
+margin-top: 20px;
+}
+
+.footer-content {
+max-width: 900px;
+margin: 0 auto;
+display: flex;
+flex-wrap: wrap;
+justify-content: space-between;
+gap: 30px;
+}
+
+.footer-links a {
+display: block;
+color: #94a3b8;
+text-decoration: none;
+margin-bottom: 8px;
+font-size: 0.92rem;
+}
+
+.footer-links a:hover {
+color: white;
+}
+
+.footer-bottom {
+max-width: 900px;
+margin: 25px auto 0;
+padding-top: 15px;
+border-top: 1px solid #1e293b;
+text-align: center;
+font-size: 0.83rem;
+color: #64748b;
+}
